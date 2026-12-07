@@ -1,0 +1,52 @@
+# memlogaudit demo - real CLI output
+# (init -> seed dirty log -> audit UNGOVERNED -> check gate -> explain superseded)
+
+$ memlogaudit init
+init: wrote memlogaudit.json
+init: wrote claims.json
+init: edit memlogaudit.json (log path, retention_days, last_redaction), then run: memlogaudit audit <log>
+
+$ memlogaudit seed demo.db
+seed: wrote demo.db
+seed: wrote demo-claims.json
+seed: dirty demo log ready - run: memlogaudit audit demo.db --claims demo-claims.json --as-of 2026-07-01
+
+$ cp demo-claims.json claims.json
+
+$ memlogaudit audit demo.db --claims demo-claims.json --as-of 2026-07-01
+memlogaudit audit: demo.db (as of 2026-07-01)
+log: 1 file(s), 14 turns, span 175 days, 28.0 KB
+Verdict: UNGOVERNED (5 errors, 4 warnings) - exit 1
+
+[error] secret-in-log - secret in turn t-0007 (demo.db): anthropic-key at offset 39, 37 chars - value redacted, rotate it
+[error] superseded-served - contradiction: db.engine value is both "Postgres 15" (c-db-15, 2026-01-05) and "Postgres 16" (c-db-16, 2026-03-02)
+[error] superseded-served - superseded fact still served: queue.max_payload = "8000" (c-queue-8000) is returned at rank 1 for query "queue max payload" by turn t-0001
+[warning] stale - stale: cache.ttl value = "300s" (c-cache-ttl) observed 2026-01-10, 172 days ago, never restated or replaced
+[warning] retention - retention: no retention_days in config - the log grows without a deletion policy (set retention_days in memlogaudit.json)
+[warning] retention - retention: no redaction pass recorded (last_redaction is null) - secrets found by rule 1 have never been scrubbed from the log
+[error] provenance-less - provenance-less turn t-noprov-1 (demo.db): missing session_id, tool, source, ts - it cannot be traced back or re-checked
+[error] provenance-less - provenance-less turn t-noprov-2 (demo.db): missing session_id, tool, source, ts - it cannot be traced back or re-checked
+[warning] duplicate-turn - duplicate turn text 2x (turns t-0004, t-0009): "deploy to eu-west-1 finished without errors."
+
+Serve simulation: 1 superseded claim(s) checked, 1 still served
+
+$ memlogaudit check
+GATE FAIL - UNGOVERNED (5 errors, 4 warnings)
+exit: 1
+
+$ memlogaudit explain superseded
+explain: superseded-served
+
+Two parts. (a) Contradiction pairs: two current claims, same subject
+and predicate, different values, overlapping validity windows.
+(b) Serve simulation: for each superseded claim, run the log's own
+FTS5 index (or a transient in-memory index when the log has no FTS5
+table) for the subject terms and take the top N turns. If a turn
+stating the OLD value ranks in the top N, the old fact is SERVED:
+the finding carries the query, the rank, the turn id and a redacted
+snippet. This is the proof a contradiction list alone cannot give.
+Deterministic checks catch same-subject conflicts. They do NOT catch
+semantic paraphrase contradictions; that is an explicit limit.
+
+Source: Serve-simulation idea: the essay's closed-loop retrieval model (agent runs FTS5 + read-only SQL over its own log). Arjun Kumar (Hatchery), 'The bitter lesson for agent memory', 2026-12-02, https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+Checked: 2026-12-07

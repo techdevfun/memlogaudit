@@ -1,0 +1,1 @@
+{"claims":"./claims.json","last_redaction":null,"log":"./agent-log.db","max_mb":50,"retention_days":90,"serve_top_n":3,"stale_days":90}

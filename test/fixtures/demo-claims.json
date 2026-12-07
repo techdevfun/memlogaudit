@@ -1,0 +1,50 @@
+{
+  "claims": [
+    {
+      "id": "c-queue-8000",
+      "subject": "queue.max_payload",
+      "predicate": "value",
+      "value": "8000",
+      "observed_at": "2026-01-05",
+      "source": "session 2026-01-05",
+      "status": "superseded"
+    },
+    {
+      "id": "c-queue-4000",
+      "subject": "queue.max_payload",
+      "predicate": "value",
+      "value": "4000",
+      "observed_at": "2026-03-02",
+      "source": "session 2026-03-02",
+      "status": "current",
+      "supersedes": "c-queue-8000"
+    },
+    {
+      "id": "c-db-15",
+      "subject": "db.engine",
+      "predicate": "value",
+      "value": "Postgres 15",
+      "observed_at": "2026-01-05",
+      "source": "session 2026-01-05",
+      "status": "current"
+    },
+    {
+      "id": "c-db-16",
+      "subject": "db.engine",
+      "predicate": "value",
+      "value": "Postgres 16",
+      "observed_at": "2026-03-02",
+      "source": "session 2026-03-02",
+      "status": "current"
+    },
+    {
+      "id": "c-cache-ttl",
+      "subject": "cache.ttl",
+      "predicate": "value",
+      "value": "300s",
+      "observed_at": "2026-01-10",
+      "source": "session 2026-01-10",
+      "status": "current"
+    }
+  ]
+}

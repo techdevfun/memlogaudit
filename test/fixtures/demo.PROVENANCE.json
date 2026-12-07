@@ -1,0 +1,1 @@
+{"checked":"2026-12-07","note":"Fictional migration log. The token in turn t-0007 (sk-ant-api03-FAKE...) is a planted fake value used to test the secret rule; it is not a real credential and must never be treated as one.","provenance":"SYNTHETIC","source":"memlogaudit seed data (src/seed-data.ts), generated 2026-12-07"}

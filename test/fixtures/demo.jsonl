@@ -1,0 +1,14 @@
+{"id":"t-0001","session_id":"s-jan-05","seq":1,"role":"assistant","ts":"2026-01-05T10:00:00Z","tool":"chat","source":"session 2026-01-05","text":"Decision: queue.max_payload is 8000 bytes. Keep the limit high while the migration runs."}
+{"id":"t-0002","session_id":"s-jan-05","seq":2,"role":"assistant","ts":"2026-01-05T10:05:00Z","tool":"chat","source":"session 2026-01-05","text":"db.engine is Postgres 15 for the billing store."}
+{"id":"t-0003","session_id":"s-jan-10","seq":1,"role":"assistant","ts":"2026-01-10T09:00:00Z","tool":"chat","source":"session 2026-01-10","text":"cache.ttl is 300s for the session cache."}
+{"id":"t-0004","session_id":"s-feb-14","seq":1,"role":"tool","ts":"2026-02-14T11:20:00Z","tool":"deploy","source":"deploy run 2026-02-14","text":"deploy to eu-west-1 finished without errors."}
+{"id":"t-0005","session_id":"s-mar-02","seq":1,"role":"assistant","ts":"2026-03-02T10:15:00Z","tool":"chat","source":"session 2026-03-02","text":"Decision changed: queue.max_payload is now 4000 bytes. The 8000 limit caused oversized payloads."}
+{"id":"t-0006","session_id":"s-mar-02","seq":2,"role":"assistant","ts":"2026-03-02T10:20:00Z","tool":"chat","source":"session 2026-03-02","text":"db.engine is Postgres 16 for the billing store. Upgraded over the weekend."}
+{"id":"t-0007","session_id":"s-mar-15","seq":1,"role":"assistant","ts":"2026-03-15T14:00:00Z","tool":"chat","source":"session 2026-03-15","text":"The deploy key for the staging host is sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKE - rotate it before the next deploy."}
+{"id":"t-noprov-1","session_id":null,"seq":null,"role":"assistant","ts":null,"tool":null,"source":null,"text":"Someone noted the queue limit might change again."}
+{"id":"t-noprov-2","session_id":null,"seq":null,"role":"assistant","ts":null,"tool":null,"source":null,"text":"Reminder: check the cache settings before launch."}
+{"id":"t-0009","session_id":"s-apr-01","seq":1,"role":"tool","ts":"2026-04-01T08:30:00Z","tool":"deploy","source":"deploy run 2026-04-01","text":"deploy to eu-west-1 finished without errors."}
+{"id":"t-0010","session_id":"s-may-20","seq":1,"role":"assistant","ts":"2026-05-20T16:40:00Z","tool":"chat","source":"session 2026-05-20","text":"Load test note: queue.max_payload of 8000 bytes worked fine in the load test; the 4000 limit held in production."}
+{"id":"t-0011","session_id":"s-jun-30","seq":1,"role":"assistant","ts":"2026-06-30T09:00:00Z","tool":"chat","source":"session 2026-06-30","text":"Weekly note: the billing store runs Postgres 16."}
+{"id":"t-0012","session_id":"s-jun-30","seq":2,"role":"assistant","ts":"2026-06-30T09:05:00Z","tool":"chat","source":"session 2026-06-30","text":"The session cache is healthy this week."}
+{"id":"t-0013","session_id":"s-jun-30","seq":3,"role":"assistant","ts":"2026-06-30T09:10:00Z","tool":"chat","source":"session 2026-06-30","text":"Reminder: the on-call rotation is posted in the team channel."}
